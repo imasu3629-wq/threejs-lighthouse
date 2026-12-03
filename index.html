@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Three.js Lighthouse (Realistic)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; font-family: sans-serif; }
+  #ui { position: fixed; top: 12px; left: 12px; color: #fff; font-size: 13px; background: rgba(0,0,0,.35);
+        padding: 10px 14px; border-radius: 8px; backdrop-filter: blur(4px); user-select: none; }
+  #ui label { display: block; margin-top: 6px; }
+  #ui input[type=range] { width: 220px; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+             background: #0b1020; color: #cfd8ff; font-size: 16px; z-index: 10; transition: opacity .6s; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="loading">生成中...</div>
+<div id="ui">
+  <div><b>灯台</b> ドラッグで回転 / ホイールで拡大縮小</div>
+  <label>時間帯 (太陽高度)
+    <input id="time" type="range" min="-12" max="30" step="0.5" value="4" />
+  </label>
+  <label><input id="bloom" type="checkbox" checked /> ブルーム</label>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
