@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>歩ける3Dワールド</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9fb4c8; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+  canvas { display: block; touch-action: none; }
+  .hidden { opacity: 0; pointer-events: none; }
+  #loading, #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; text-align: center; transition: opacity .5s; z-index: 20; padding: 24px; box-sizing: border-box; }
+  #loading { background: #1c2733; z-index: 30; }
+  #start { background: rgba(10, 18, 28, .55); cursor: pointer; }
+  #start h1 { margin: 0 0 12px; font-size: 26px; }
+  #start p { margin: 0; max-width: 420px; line-height: 1.7; opacity: .9; }
+  #minimap { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; width: 150px; height: 150px; z-index: 5; pointer-events: none; }
+  #fps { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: 10px; color: #fff; font-size: 12px; opacity: .7; z-index: 5;
+    text-shadow: 0 1px 2px #000; pointer-events: none; }
+  #crosshair { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%;
+    background: rgba(255,255,255,.8); z-index: 5; pointer-events: none; }
+  #joy-base, #joy-knob { position: fixed; left: 0; top: 0; border-radius: 50%; display: none; pointer-events: none; z-index: 6; }
+  #joy-base { width: 120px; height: 120px; border: 2px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); }
+  #joy-knob { width: 52px; height: 52px; background: rgba(255,255,255,.55); }
+  .tbtn { position: fixed; display: none; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6);
+    background: rgba(0,0,0,.25); color: #fff; font-size: 13px; font-weight: bold; z-index: 6; touch-action: none; }
+  .tbtn.on { background: rgba(255,200,60,.5); }
+  #btn-jump { right: calc(20px + env(safe-area-inset-right)); bottom: calc(28px + env(safe-area-inset-bottom)); }
+  #btn-run { right: calc(96px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+  body.touch .tbtn { display: block; }
+  body.touch #minimap { width: 112px; height: 112px; }
+  #joy-hint { position: fixed; left: 24px; bottom: calc(30px + env(safe-area-inset-bottom)); color: rgba(255,255,255,.75); font-size: 12px;
+    display: none; z-index: 5; pointer-events: none; text-shadow: 0 1px 2px #000; }
+  body.touch #joy-hint { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="loading"><div id="loading-text">読み込み中...</div></div>
+<div id="start">
+  <h1>歩ける3Dワールド</h1>
+  <p id="start-hint"></p>
+</div>
+<canvas id="minimap"></canvas>
+<div id="fps"></div>
+<div id="crosshair"></div>
+<div id="joy-base"></div>
+<div id="joy-knob"></div>
+<div id="joy-hint">◀ ここをドラッグで移動</div>
+<button id="btn-run" class="tbtn">走る</button>
+<button id="btn-jump" class="tbtn">ジャンプ</button>
+<script type="module" src="./js/main.js"></script>
+<script>
+  // モジュールの読み込みに失敗したときに理由を表示する
+  window.addEventListener('error', (e) => {
+    const t = document.getElementById('loading-text');
+    if (t && !window.__ready) t.textContent = 'エラー: ' + (e.message || '読み込みに失敗しました');
+  });
+</script>
+</body>
+</html>
